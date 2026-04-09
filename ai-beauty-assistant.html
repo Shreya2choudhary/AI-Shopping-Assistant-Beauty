@@ -675,10 +675,9 @@ function catFlow(type) {
 function startFlow1() {
   clearChips();
   addAI('How would you like to order?', true);
-  addChips([
-    { label: 'Order beauty essentials', style: 'chip-primary', action: 'triggerFreshOrder()' },
-    { label: 'Repeat my last order', style: 'chip-secondary', action: 'triggerReorder()' },
-  ]);
+  const chips = [{ label: 'Order beauty essentials', style: 'chip-primary', action: 'triggerFreshOrder()' }];
+  if (!isNewUser) chips.push({ label: 'Repeat my last order', style: 'chip-secondary', action: 'triggerReorder()' });
+  addChips(chips);
 }
 
 async function triggerFreshOrder() {
